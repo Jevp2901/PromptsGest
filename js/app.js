@@ -551,7 +551,11 @@ function renderItems(mod) {
     cont.innerHTML = `<div class="bp-vacio"><i class="bi ${mod === 'favoritos' ? 'bi-star' : 'bi-inbox'}" aria-hidden="true"></i>${escapeHtml(mensaje)}</div>`;
     return;
   }
-  cont.innerHTML = lista.map(tarjetaHtml).join('');
+  // Animación de entrada escalonada de las tarjetas (máx. 12 para no retrasar las últimas)
+  cont.innerHTML = lista.map((p, i) => {
+    const retardo = Math.min(i, 11) * 40;
+    return tarjetaHtml(p).replace('class="bp-card', `style="animation-delay:${retardo}ms" class="bp-card`);
+  }).join('');
 }
 
 /* Desplegable Historial (vN): versiones de la más nueva a la más antigua */
